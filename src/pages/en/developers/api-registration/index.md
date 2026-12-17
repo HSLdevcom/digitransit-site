@@ -4,7 +4,7 @@ order: -12
 ---
 
 ## Digitransit API portal
-The use of the Digitransit production APIs ([api.digitransit.fi](https://api.digitransit.fi), [cdn.digitransit.fi](https://cdn.digitransit.fi) and [digitransit-prod-cdn-origin.azureedge.net](https://digitransit-prod-cdn-origin.azureedge.net)) requires registration and use of API keys. Registration can be done at the [Digitransit API portal](https://portal-api.digitransit.fi/). After the registration, it is possible to create subscriptions to a product. API keys related to the subscriptions will be available at the API portal.
+The use of the Digitransit production APIs ([api.digitransit.fi](https://api.digitransit.fi) and [cdn.digitransit.fi](https://cdn.digitransit.fi)) requires registration and use of API keys. Registration can be done at the [Digitransit API portal](https://portal-api.digitransit.fi/). After the registration, it is possible to create subscriptions to a product. API keys related to the subscriptions will be available at the API portal.
 
 ## Acquiring API keys
 API keys are acquired from [the API portal](https://portal-api.digitransit.fi). You need to be logged in to manage your API keys, so either sign in or sign up from the top right corner. **NOTE**: If you're signing up, the email that you enter will be used in initial authentication, so make sure to select an email that you have access to. After this you will be prompted to select a two-factor authentication method, which will either be a code sent to your email or using a verification app. Two-factor authentication will be used on future logins, so make sure you follow the instructions given when selecting your preferred authentication method.
