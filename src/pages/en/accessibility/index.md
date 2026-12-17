@@ -30,7 +30,7 @@ The content below is not accessible in accordance with WCAG criteria for the fol
 
 ### Filing an accessibility complaint or a request for clarification
 
-If you are dissatisfied with the answer you receive, or we do not respond to you within two weeks, you can file a complaint to the Regional State Administrative Agency for Southern Finland. The Regional State Administrative Agency for Southern Finland is the supervisory authority for accessibility in Finland. Contact details for the [Regional State Administrative Agency for Southern Finland](https://www.saavutettavuusvaatimukset.fi/kayttajan-oikeudet/).
+If you are dissatisfied with the answer you receive, or we do not respond to you within two weeks, you can file a complaint to the Regional State Administrative Agency for Southern Finland. The Regional State Administrative Agency for Southern Finland is the supervisory authority for accessibility in Finland. Contact details for the [Regional State Administrative Agency for Southern Finland](https://www.saavutettavuusvaatimukset.fi/).
 
 ### Feedack about accessibility
 

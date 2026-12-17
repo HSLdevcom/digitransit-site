@@ -5,7 +5,7 @@ title: Docker guide
 ## Docker images on dockerhub
 
 All our services are available as Docker images in Dockerhub:
-> https://hub.docker.com/r/hsldevcom/
+> https://hub.docker.com/u/hsldevcom
 
 ## Digitransit build pipeline
 

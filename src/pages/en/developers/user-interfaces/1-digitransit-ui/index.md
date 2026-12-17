@@ -147,7 +147,7 @@ The other place of an itinerary search can be set at the same time, so a link su
 | Webpack            | https://github.com/webpack/webpack                  |
 
 2. Follow GraphQL specification<br/>
-   https://graphql.org/https://graphql.org/
+   https://graphql.org/
 
 3. From time to time check HSL style guide<br/>
    https://www.hsl.fi/tyyliopas
@@ -155,5 +155,5 @@ The other place of an itinerary search can be set at the same time, so a link su
 4. Follow EcmaScript, and browser development<br/>
    https://esdiscuss.org/<br/>
    https://discuss.babeljs.io/<br/>
-   http://www.ecma-international.org/news/index.html<br/>
+   https://ecma-international.org/<br/>
    http://caniuse.com/#info_news
