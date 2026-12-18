@@ -33,7 +33,7 @@ reitityspalvelun käyttöönoton kannalta. Tarkempi kuvaus osapalveluista löyty
 Kaikki Digitransit-osapalvelut on pakattu valmiiksi Docker-konteiksi, joita pystyy varsin helposti ajamaan omalla palvelinalustalla.
 Konttien toimintaa pystyy myös jossain määrin ohjaamaan ympäristömuuttujien avulla.
 
-Helpoin ratkaisu on käyttää Digitransitin tuottamaa lähdedataa (OpenTripPlanner ja Pelias data kontit sekä hsl-map-server),
+Helpoin ratkaisu on käyttää Digitransitin tuottamaa lähdedataa (OpenTripPlanner ja Pelias data kontit sekä hsl-map-tileserver-gl),
 jolloin raskaita datalatausprosesseja ei tarvitse rakentaa. Rajoituksena on toki tällöin se, että tarjotun datan sisältö on sama kuin Digitransitissa.
 Reititys ei onnistu kaupungissa, jonka GTFS dataa ei tunneta Digitransit-alustalla, eikä osoitehaku löydä kohteita Suomen rajojen ulkopuolelta.
 
@@ -114,7 +114,7 @@ Esimerkkejä:
 - Reittihakumoottori (OpenTripPlanner) koko suomen datalla vaatii 12 GB keskusmuistia ja tehokkaan moniytimisen keskusyksikön
 - Osoitehaku koko Suomen datalla vaatii 3 GB keskusmuistia api-palvelimelle (pelias-api) ja 4 GB keskusmuistia datahakupalvelulle (pelias-data-container).
 Tehokas keskusyksikkö nopeuttaa palvelua.
-- Taustakarttapalvelin (hsl-map-server) vaatii 4 GB keskusmuistia ja perustason keskusyksikön
+- Taustakarttapalvelin (hsl-map-tileserver-gl) vaatii 4 GB keskusmuistia ja perustason keskusyksikön
 - UI-palvelin tarvitsee 1 GB muistia ja perustason keskusyksikön
 
 Näillä resursseilla pystyy palvelemaan useita samanaikaisia käyttäjiä lähes viiveettä. Kuorman kasvaessa on tarpeen ottaa käyttöön kuormantasausratkaisuja,
@@ -140,7 +140,7 @@ on määritetty konfiguraatiotiedostossa.
 - [Reititysdatalataus](https://github.com/HSLdevcom/OpenTripPlanner-data-container)
 - [Osoitehakupalvelu](https://github.com/HSLdevcom/pelias-api)
 - [Osoitedatalataus](https://github.com/HSLdevcom/pelias-data-container)
-- [Taustakarttapalvelu](https://github.com/HSLdevcom/hsl-map-server)
+- [Taustakarttapalvelu](https://github.com/HSLdevcom/hsl-map-tileserver-gl)
 - [Web-käyttöliittymä](https://github.com/HSLdevcom/digitransit-ui)
 
 

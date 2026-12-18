@@ -32,7 +32,7 @@ mandatory for running the multimodal trip planning service.
 All Digitransit micro services are packaged as Docker containers, which are easy to run in your own server. To certain extent,
 it is possible to tune and modify the execution of the containers using environment variables.
 
-The easiest solution is to use the source data provided by Digitransit (OpenTripPlanner data container, Pelias data container, hsl-map-server).
+The easiest solution is to use the source data provided by Digitransit (OpenTripPlanner data container, Pelias data container, hsl-map-tileserver-gl).
 However, the service will then work only on areas covered by existing Digitransit data sources.
 
 To use your own data in a microservice, you need to copy the respective data loading process of Digitransit and modify it to suit your needs.
@@ -116,7 +116,7 @@ Examples:
 - The routing engine OpenTripPlanner with the data of the entirety of Finland requires 12 GB of RAM and a powerful multi core CPU.
 - An address search which covers the entirety of Finland requires 3 GB of RAM for the API server (pelias-api) and 4 GB of RAM for the address database (pelias-data-container).
 A powerful CPU will speed up the service.
-- The background map server (hsl-map-server) needs 4 GB of RAM and a basic CPU.
+- The background map server (hsl-map-tileserver-gl) needs 4 GB of RAM and a basic CPU.
 - The UI-server requires 1 GB of RAM and a basic CPU.
 
 These resources can serve multiple simultaneous uses without delays. If the service load is high, it may be necessary to deploy a load balancing
@@ -142,7 +142,7 @@ in the configuration file.
 - [Routing data loading](https://github.com/HSLdevcom/OpenTripPlanner-data-container)
 - [Address search](https://github.com/HSLdevcom/pelias-api)
 - [Address data loading](https://github.com/HSLdevcom/pelias-data-container)
-- [Background maps](https://github.com/HSLdevcom/hsl-map-server)
+- [Background maps](https://github.com/HSLdevcom/hsl-map-tileserver-gl)
 - [Web UI](https://github.com/HSLdevcom/digitransit-ui)
 
 
