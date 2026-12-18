@@ -93,6 +93,8 @@ Free text place names are resolved using the [Geocoding API](https://digitransit
 
 For example, `https://reittiopas.hsl.fi/sv/?from=steissi&to=pasila` redirects to a Swedish itinerary search from Helsinki railway station to Pasila: `/sv/reitti/<from>::<lat>,<lon>/<to>::<lat>,<lon>/`.
 
+The parameters work on any path, so a link can name the page explicitly. On `reittiopas.hsl.fi` the front page `/` itself is redirected to `www.hsl.fi` before the request reaches the UI, so old links there should use a path, for example `https://reittiopas.hsl.fi/etusivu/?from=steissi&to=pasila` (or `/en/etusivu/?from=…` for another language). The default language is served without a prefix, so avoid `/fi/` paths: they are redirected to `/`, which hits the same redirect.
+
 ## Location in the URL
 
 Places are part of the UI path. The itinerary search page uses the path `/reitti/<from>/<to>/`, and the front page uses `/<from>/<to>/` (for example `/etusivu/<from>/<to>/` in the HSL configuration, where `etusivu` is the configured `indexPath`). The "Near you" view uses `/lahellasi/<mode>/<place>`.
