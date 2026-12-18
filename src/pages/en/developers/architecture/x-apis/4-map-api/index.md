@@ -5,29 +5,29 @@ description:
   architecture: https://raw.githubusercontent.com/HSLdevcom/digitransit-site/master/src/pages/en/developers/architecture/x-apis/4-map-api/architecture.xml
 assets:
   - title: "Source for background maps"
-    url: https://github.com/HSLdevcom/hsl-map-server
+    url: https://github.com/HSLdevcom/hsl-map-tileserver-gl
   - title: "Source for points of interest vector maps"
     url: https://github.com/HSLdevcom/opentripplanner
-  - title: "HSL-map-server DockerHub"
-    url: https://hub.docker.com/r/hsldevcom/hsl-map-server/
-  - title: "HSL-map-server Dockerfile"
-    url: https://github.com/HSLdevcom/hsl-map-server/blob/master/Dockerfile
+  - title: "HSL-map-tileserver-gl DockerHub"
+    url: https://hub.docker.com/r/hsldevcom/hsl-map-tileserver-gl/
+  - title: "HSL-map-tileserver-gl Dockerfile"
+    url: https://github.com/HSLdevcom/hsl-map-tileserver-gl/blob/main/Dockerfile
   - title: "OpenTripPlanner DockerHub"
     url: https://hub.docker.com/r/hsldevcom/opentripplanner/
   - title: "HSL map style"
     url: https://github.com/HSLdevcom/hsl-map-style.git
   - title: "HSL OpenMapTiles fork"
     url: https://github.com/HSLdevcom/openmaptiles.git
-  - title: "tilelive-gl"
-    url: https://github.com/HSLdevcom/tilelive-gl.git
+  - title: "TileServer GL"
+    url: https://github.com/maptiler/tileserver-gl
   - title: "HSL-map-generator-ui"
     url: https://github.com/HSLdevcom/hsl-map-generator-ui
 docker:
-  dockerfile: https://github.com/HSLdevcom/hsl-map-server/blob/master/Dockerfile
-  imageName: hsldevcom/hsl-map-server:prod
-  buildScript: https://github.com/HSLdevcom/hsl-map-server/blob/master/.github/workflows/scripts/build_and_push_image.sh
-  runContainer: docker run -d -p 8080:8080 --name hsl-map-server hsldevcom/hsl-map-server
-  accessContainer: http://localhost:8080/map/v3/hsl-map/16/37313/18958.png
+  dockerfile: https://github.com/HSLdevcom/hsl-map-tileserver-gl/blob/main/Dockerfile
+  imageName: hsldevcom/hsl-map-tileserver-gl:prod
+  buildScript: https://github.com/HSLdevcom/hsl-map-tileserver-gl/blob/main/.github/workflows/buildAndPublishProd.yml
+  runContainer: docker run -d -p 8080:8080 --name hsl-map-tileserver-gl hsldevcom/hsl-map-tileserver-gl:prod
+  accessContainer: http://localhost:8080/styles/hsl-map/16/37313/18958.png
 ---
 
 ## Exploring HSL map style
@@ -39,6 +39,18 @@ HSL map style is available at https://github.com/HSLdevcom/hsl-map-style.git
 HSL map style example:
 
 `https://cdn.digitransit.fi/map/v3/hsl-map/16/37311/18963@2x.png?digitransit-subscription-key=<your subscription key>`
+
+## Running the map server locally
+
+The background map server is [TileServer GL](https://github.com/maptiler/tileserver-gl) packaged with the HSL map styles and Finland map data. The image is large (about 4.6 GB) because the map data is included.
+
+```bash
+docker run -d -p 8080:8080 --name hsl-map-tileserver-gl hsldevcom/hsl-map-tileserver-gl:prod
+```
+
+Raster tiles are served from `http://localhost:8080/styles/<style>/<z>/<x>/<y>.png` (add `@2x` for retina tiles, or `/512/` after the style name for 512px tiles). The image contains the styles `hsl-map`, `hsl-map-sv`, `hsl-map-en`, `hsl-map-fi-sv` and `hsl-map-grayscale`. The Digitransit API serves only `hsl-map`, `hsl-map-sv` and `hsl-map-en`. A style definition is available at `http://localhost:8080/styles/<style>/style.json`. The server has no API key checks. See the [repository README](https://github.com/HSLdevcom/hsl-map-tileserver-gl) for details.
+
+On Apple Silicon computers, add `--platform linux/amd64` to the command.
 
 ## APIs
 
@@ -52,10 +64,9 @@ APIs are documented [here](../../../apis/4-map-api/). There are instructions for
 | https://github.com/mapbox/vector-tile-spec                   | Mapbox Vector Tile specification                                                                          |
 | https://github.com/mapbox/mbtiles-spec                       | MBTiles specification for storing tiled map data in SQLite databases for immediate usage and for transfer |
 | https://github.com/CI-CMG/mapbox-vector-tile                 | Java library for generating MapBox vector tiles |
-| https://wiki.osgeo.org/wiki/Tile\_Map\_Service_Specification | Tile Map Service Specification                                                                            |
+| https://wiki.osgeo.org/wiki/Tile_Map_Service_Specification | Tile Map Service Specification                                                                            |
 | https://geojson.org/                                         | GeoJSON format for encoding a variety of geographic data structures                                       |
-| https://github.com/mojodna/tessera                           | Tessera development on GitHub                                                                             |
-| https://github.com/mapbox/tilelive                           | TileLive development on GitHub                                                                            |
+| https://github.com/maptiler/tileserver-gl                    | TileServer GL, the map server used for the HSL map tiles                                                  |
 | https://openmaptiles.org/                                    | OpenMapTiles Project                                                                                      |
 | https://github.com/openmaptiles/openmaptiles                 | OpenMapTiles development on GitHub                                                                        |
 | https://github.com/HSLdevcom/OpenTripPlanner/blob/v2/doc/user/sandbox/MapboxVectorTilesApi.md | OpenTripPlanner vector tile layer documentation                                                                        |

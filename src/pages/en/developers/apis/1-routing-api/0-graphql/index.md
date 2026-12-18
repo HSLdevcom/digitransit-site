@@ -1,17 +1,5 @@
 ---
 title: GraphQL
-# replit:
-#   title: "Examples"
-#   note: "The examples below send a GraphQL query using HTTP POST to <code>https://api.digitransit.fi/routing/v2/hsl/gtfs/v1</code>. This example query asks the server to find a stop with the ID <i>HSL:1040129</i> and return its name, latitude and longitude coordinates, and whether is is accessible by wheelchair.<br/><b>Note:</b> If the examples provided do not return expected results, the stop id  may not be in use any more and you should try again with an existing id."
-#   embeds:
-#     -
-#       title: "Content-Type: application/graphql"
-#       url: https://repl.it/@digitransit/StopRequestGraphQL1
-#       height: 750px
-#     -
-#       title: "Content-Type: application/json"
-#       url: https://repl.it/@digitransit/StopRequestGraphQL2
-#       height: 750px
 order: 10
 ---
 
@@ -72,7 +60,7 @@ The following queries would request a stop with id `HSL:1173434` and return its 
 
 Some objects in the GraphQL API have a global ID (field `id`), which can be used as a cache key or to refetch the object using query type **node**.
 
-Global IDs in the Routing API are defined by [Relay](https://facebook.github.io/relay/graphql/objectidentification.htm) and should not be confused with other IDs (such as `gtfsId`) that objects may have.
+Global IDs in the Routing API are defined by [Relay](https://relay.dev/graphql/objectidentification.htm) and should not be confused with other IDs (such as `gtfsId`) that objects may have.
 
 ### Interfaces
 
