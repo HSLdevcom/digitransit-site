@@ -3,6 +3,10 @@ title: Deprecations
 order: -11
 ---
 
+## Removed in December 2026
+- The bilingual Finnish / Swedish (`hsl-map-fi-sv`) and grayscale (`hsl-map-greyscale`) raster tile sources of the [background map](../apis/4-map-api/background-map/) have been removed. The remaining raster sources are `hsl-map`, `hsl-map-sv` and `hsl-map-en`, each also with a `-256` variant.
+- TileJSON files (`index.json`) are no longer provided for the raster tile sources. TileJSON is still available for the vector tile source `hsl-vector-map`.
+
 ## 26.11.2024 announced and the old APIs will be removed 3.4.2025
 - Routing v1 API will be replaced by Routing v2 API. The new API is documented in the [Routing API documentation](../apis/1-routing-api/).
 
