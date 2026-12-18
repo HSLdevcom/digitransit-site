@@ -3,7 +3,7 @@ title: Deprecations
 order: -11
 ---
 
-## Removed in December 2026
+## 9.12.2026 removed
 - The bilingual Finnish / Swedish (`hsl-map-fi-sv`) and grayscale (`hsl-map-greyscale`) raster tile sources of the [background map](../apis/4-map-api/background-map/) have been removed. The remaining raster sources are `hsl-map`, `hsl-map-sv` and `hsl-map-en`, each also with a `-256` variant.
 - TileJSON files (`index.json`) are no longer provided for the raster tile sources. TileJSON is still available for the vector tile source `hsl-vector-map`.
 
