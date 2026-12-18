@@ -20,30 +20,22 @@ E.g. to check digitransit-ui pipeline and its status, check:
 We use Docker, you should know how it works.
 > https://docs.docker.com/
 
-There are some OS specific hints you should be aware of:
-1. Docker has native support only for Linux. This means that OS X and Windows need extra steps to get it working. For them we recommend:
-> https://www.docker.com/products/docker-toolbox
+Some practical hints:
 
-2. When starting container by mapping ports e.g. like this:
+1. On Linux, Docker runs natively. On macOS and Windows, install [Docker Desktop](https://docs.docker.com/desktop/) (or another Docker-compatible runtime). The old Docker Toolbox and `docker-machine` are no longer needed.
+
+2. Published ports are available on `localhost` on all platforms. For example, after
 
 ```bash
 docker run -d -p 9200:9200 --name pelias-data-container hsldevcom/pelias-data-container
 ```
 
-You should be aware that Linux and Virtual machine based environments (Windows, OS X) expose given services differently.
-On Linux: http://localhost:9200 , in other environments it doesn't work. You need to figure out docker-machine IP and use it by running:
+the service is available at http://localhost:9200.
 
-```bash
-docker-machine config default
-```
+3. From inside a container, `localhost` refers to the container itself. To reach a service on your host use `host.docker.internal` (Docker Desktop), or `--add-host host.docker.internal:host-gateway` on Linux. To connect containers to each other, put them in the same [Docker network](https://docs.docker.com/engine/network/) and use the container names as host names.
 
-This gives you something like:
-```
---tlsverify
---tlscacert="xxx"
---tlscert="xxx"
---tlskey="xxx"
--H=tcp://192.168.99.100:2376
-```
+4. Many of our images are built for `linux/amd64` only. On Apple Silicon (and other ARM machines) add `--platform linux/amd64` to `docker run`; the image then runs under emulation, which is slower.
 
-You should then access application by http://192.168.99.100:9200
+5. Some images are large (several gigabytes) and need plenty of memory. On Docker Desktop, check the memory limit in the settings if a container is killed.
+
+See also the [self-hosting example](/en/services/#deploying-a-digitransit-service-instance) for a complete setup.
