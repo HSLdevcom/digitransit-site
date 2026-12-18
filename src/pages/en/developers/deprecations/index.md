@@ -7,12 +7,12 @@ order: -11
 - The bilingual Finnish / Swedish (`hsl-map-fi-sv`) and grayscale (`hsl-map-greyscale`) raster tile sources of the [background map](../apis/4-map-api/background-map/) have been removed. The remaining raster sources are `hsl-map`, `hsl-map-sv` and `hsl-map-en`, each also with a `-256` variant.
 - TileJSON files (`index.json`) are no longer provided for the raster tile sources. TileJSON is still available for the vector tile source `hsl-vector-map`.
 
-## 26.11.2024 announced and the old APIs will be removed 3.4.2025
-- Routing v1 API will be replaced by Routing v2 API. The new API is documented in the [Routing API documentation](../apis/1-routing-api/).
+## 26.11.2024 announced and removed 3.4.2025
+- Routing v1 API was replaced by Routing v2 API. The new API is documented in the [Routing API documentation](../apis/1-routing-api/).
 
-- Routing data v2 API will be replaced by Routing data v3 API. The new API is documented in the [Routing data API documentation](../apis/2-routing-data-api/).
+- Routing data v2 API was replaced by Routing data v3 API. The new API is documented in the [Routing data API documentation](../apis/2-routing-data-api/).
 
-- Map v3 API replaces the old Map v2 API. The new API is documented in the [Map API documentation](../apis/4-map-api/).
+- Map v3 API replaced the old Map v2 API (the remaining Map v2 paths were switched off together with the sources above on 9.12.2026). The new API is documented in the [Map API documentation](../apis/4-map-api/).
 
 
 ## 11.3.2022 announced and removed 4.4.2023
