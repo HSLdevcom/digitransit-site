@@ -63,11 +63,15 @@ Esimerkki oman reittiopaspalvelun käynnistämisestä hsl-reittioppaan datalla:
 
 2. Käynnistä reititysmoottori:
 
+Lataa hsl-datan graafi (`graph-hsl-<commit hash>.zip`) osoitteesta `https://api.digitransit.fi/routing-data/v3/hsl/?digitransit-subscription-key=<tilauksen avain>`
+(API-avaimen hankinta: [API-portaali ja rekisteröityminen](/en/developers/api-registration/)) ja pura se (paketti sisältää hakemiston `hsl/`). Käynnistä sitten reititysmoottori:
+
 ```bash
-docker run -d --rm  -p 9080:8080 -e ROUTER_NAME=hsl -e JAVA_OPTS=-Xmx4g -e ROUTER_DATA_CONTAINER_URL=https://api.digitransit.fi/routing-data/v2/hsl hsldevcom/opentripplanner:prod
+docker run -d --rm -p 9080:8080 -e JAVA_OPTS=-Xmx10g -v ./hsl/:/var/opentripplanner hsldevcom/opentripplanner:v2-prod --load --serve
 ```
 
-Nyt reititystä palvellaan osoitteessa localhost:9080.
+Nyt reititystä palvellaan osoitteessa localhost:9080. Tarkemmat ohjeet (mm. datan ja OTP:n versioiden yhteensopivuus) löytyvät
+[Routing API -sivulta](/en/developers/architecture/x-apis/1-routing-api/).
 
 3. Käynnistä osoitedatan tietokantapalvelu:
 
@@ -81,13 +85,15 @@ docker run -d --rm --name pelias-data-container hsldevcom/pelias-data-container
 docker run -d --rm --name pelias-api -p 3100:8080 --link pelias-data-container:pelias-data-container hsldevcom/pelias-api
 ```
 
-Osoitehakua palvellaan osoitteessa localhost:3100. Avaa selain ja testaa haku: https://localhost:3100/v1/search?text=Helsinki
+Osoitehakua palvellaan osoitteessa localhost:3100. Avaa selain ja testaa haku: http://localhost:3100/v1/search?text=Helsinki
 
 5. Käynnistä käyttöliittymäpalvelu:
 
 ```bash
-docker run -d --rm  -p 8080:8080 -e OTP_URL=http://localhost:9080/otp/ -e CONFIG=hsl -e GEOCODING_BASE_URL=localhost:3100/v1 hsldevcom/digitransit-ui
+docker run -d --rm --add-host localhost:host-gateway -p 8080:8080 -e OTP_URL=http://localhost:9080/otp/ -e CONFIG=hsl -e GEOCODING_BASE_URL=http://localhost:3100/v1 -e MAP_URL=https://cdn.digitransit.fi -e API_SUBSCRIPTION_QUERY_PARAMETER_NAME=digitransit-subscription-key -e API_SUBSCRIPTION_TOKEN=<your subscription key> hsldevcom/digitransit-ui:v3-prod
 ```
+
+`--add-host`-valinta saa `localhost`-nimen konttien sisällä osoittamaan omaan koneeseesi, jolloin käyttöliittymäpalvelin tavoittaa yllä käynnistetyt palvelut (selain käyttää samoja osoitteita). Apple Silicon -koneilla lisää komentoihin `--platform linux/amd64`, koska kontit on rakennettu vain amd64-arkkitehtuurille.
 
 Nyt voit selata osoitteeseen localhost:8080 ja alkaa käyttämään omaa yksityistä reittopaspalvelua, jonka taustakartat tulevat Digitransitista.
 
