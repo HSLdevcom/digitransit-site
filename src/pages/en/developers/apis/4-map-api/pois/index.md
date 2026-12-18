@@ -44,4 +44,4 @@ There is also a TileJSON index file available at `https://cdn.digitransit.fi/map
 
 ### Map tiles address
 
-> https://cdn.digitransit.fi/map/v3/hsl/stops,stations/16/37308/18959.pbf?digitransit-subscription-key={YOUR_SUBSCRIPTION_KEY}
+> https://cdn.digitransit.fi/map/v3/hsl/fi/stops,stations/16/37308/18959.pbf?digitransit-subscription-key={YOUR_SUBSCRIPTION_KEY}
