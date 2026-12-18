@@ -31,8 +31,6 @@ npm install -g mqtt
 mqtt subscribe -h mqtt.hsl.fi -p 8883 -l mqtts -v -t "/hfp/v2/journey/#"
 ```
 
-<!-- (or try [this example](https://repl.it/@digitransit/VehiclePositionsMQTTrawJSON) if you don't want to install anything) -->
-
 ## API endpoints
 
 | URL                         | Description                                                                                                            |
@@ -501,10 +499,6 @@ For example, the following query checks if the vehicle, which sent the vehicle p
 }
 ```
 
-
-<!-- ## Demos
-
-- [MQTT demo map](https://vehiclepositionsmapdemo--digitransit.repl.co/), displays vehicle positions from a specific topic on a map _[(source code)](https://repl.it/@digitransit/VehiclePositionsMapDemo)_ -->
 
 ## Further reading
 
