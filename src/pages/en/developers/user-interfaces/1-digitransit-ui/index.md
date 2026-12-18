@@ -43,9 +43,22 @@ Installation instructions are [available at GitHub](https://github.com/HSLdevcom
 
 Unit testing is used.
 
+## Language in URLs
+
+The URL path is the only source of the page language. There is no language cookie and no `Accept-Language` negotiation.
+
+- The default language (`defaultLanguage` in the configuration, Finnish in most configurations) is served without a prefix: `/reitti/<from>/<to>/`.
+- Every other language in `availableLanguages` keeps a `/{lang}/` prefix on every page: `/en/reitti/<from>/<to>/`.
+- A path with the default language prefix is permanently redirected (301) to the path without it, for example `/fi/reitti/a/b` to `/reitti/a/b`.
+- A path with repeated slashes or backslashes is permanently redirected (301) to single slashes, for example `//sv/x` to `/sv/x`.
+
+The server sets the page language (`<html lang>`) from the path and adds `hreflang` and `canonical` links for all available languages. The browser app reads the language from the page and the router adds the prefix to the browser URL, so the language links simply swap the prefix. Language is not stored between visits.
+
+The embedded search (`/haku`) is an exception: its language is given with the `lang` query parameter (the default language when missing), because existing embeds use it. A prefixed `/{lang}/haku` is redirected to `/haku?lang={lang}`.
+
 ## URL parameter processing
 
-Before a request reaches the React application, the Digitransit-ui server passes it through a URL middleware (`server/middleware/legacyUrlMiddleware.js`). The middleware keeps old links working and sanitizes query parameters. It is mounted for the root path and for the legacy language paths `/fi/`, `/en/`, `/sv/`, `/ru/` and `/slangi/`.
+Before a request reaches the React application, the Digitransit-ui server passes it through three middlewares in this order: `slashMiddleware.js` (slash cleanup), `languageMiddleware.js` (language prefix) and `legacyUrlMiddleware.js` (query parameters). The last one keeps old links working and sanitizes query parameters.
 
 ### Validation of query parameters
 
@@ -56,11 +69,10 @@ These checks are always performed:
 
 ### Support for old Reittiopas URLs
 
-If the configuration option `redirectReittiopasParams` is `true` (enabled in the HSL, Waltti, Matka and Kela configurations), the middleware also handles the URL forms of the old Reittiopas service:
+If the configuration option `redirectReittiopasParams` is `true` (enabled in the HSL, Waltti, Matka and Kela configurations), the server also handles the URL forms of the old Reittiopas service:
 
-- **Language in the path.** A path such as `/en/` is redirected to `/` with the query parameter `locale=en`. The language is also stored in the `lang` cookie. `slangi` is mapped to `fi`.
-- **Itinerary search parameters.** If the query contains `from`, `to`, `from_in` or `to_in`, the places are resolved on the server and the user is redirected to a new style URL.
-- **Locale correction.** If the `lang` cookie and the `locale` query parameter disagree, the user is redirected to the same URL with `locale` set to the cookie value.
+- **Language in the path.** The old language prefixes `/fi/`, `/en/`, `/sv/`, `/ru/` and `/slangi/` are supported. `/fi/` is redirected to the unprefixed path as above. The prefixes of languages that the configuration does not offer (for example `/ru/` and `/slangi/` in HSL) are removed with a temporary redirect (302), so the page opens in the default language. Available languages such as `/en/` are served as normal pages.
+- **Itinerary search parameters.** If the query contains `from`, `to`, `from_in` or `to_in`, the places are resolved on the server and the user is redirected (302) to a new style URL. The language prefix of the page is kept.
 
 Supported old parameters:
 
@@ -79,7 +91,7 @@ Free text place names are resolved using the [Geocoding API](https://digitransit
 | Only one place resolved           | The front page (`indexPath`) with the resolved place filled in, and the other as empty (`/%20/`) |
 | Geocoding failed or found nothing | The front page with empty places                                                                 |
 
-For example, `https://reittiopas.hsl.fi/fi/?from=steissi&to=pasila` redirects to an itinerary search from Helsinki railway station to Pasila: `/reitti/<from>::<lat>,<lon>/<to>::<lat>,<lon>/`.
+For example, `https://reittiopas.hsl.fi/sv/?from=steissi&to=pasila` redirects to a Swedish itinerary search from Helsinki railway station to Pasila: `/sv/reitti/<from>::<lat>,<lon>/<to>::<lat>,<lon>/`.
 
 ## Location in the URL
 

@@ -6,6 +6,7 @@ order: -10
 ## 18.12.2026
 
 - Updated the [map API](../apis/4-map-api/) and [map architecture](../architecture/x-apis/4-map-api/) documentation for the new map server (hsl-map-tileserver-gl). The removed map sources are listed on the [deprecations](../deprecations/) page.
+- Updated the [Digitransit-ui](../user-interfaces/1-digitransit-ui/) documentation for the new language handling (language prefix in the URL, no cookie) and the old Reittiopas URL redirects.
 - Updated the docker example for hosting your own service ([services](/en/services/)).
 - Updated the English [accessibility statement](/en/accessibility/).
 
