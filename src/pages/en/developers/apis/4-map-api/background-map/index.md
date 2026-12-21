@@ -1,12 +1,5 @@
 ---
 title: Background map
-# replit:
-#   embeds:
-#     -
-#       title: "Display map using Leaflet"
-#       description: "Here is a quick example that uses <a href=\"http://leafletjs.com/\">Leaflet</a> to display scrollable map.<br/>Note that this example is using <code>hsl-map</code> tiles (<b>512px</b>), which are not the size that Leaflet expects. To display 512px tiles correctly with Leaflet, use options <code>tileSize: 512</code> and <code>zoomOffset: -1</code>"
-#       url: https://repl.it/@digitransit/LeafletMap
-#       height: 800px
 ---
 Background map provides **HSL style** map tiles for example for browser based applications.
 
@@ -22,8 +15,12 @@ Remember to include your ```digitransit-subscription-key``` parameter!
 ## Endpoint
 ```https://cdn.digitransit.fi/map/v3/:source/:z/:x/:y:size.png?digitransit-subscription-key={YOUR_SUBSCRIPTION_KEY}```
 
-## TileJSON endpoint 
-```https://cdn.digitransit.fi/map/v3/:source/index.json?digitransit-subscription-key={YOUR_SUBSCRIPTION_KEY}```
+## Vector tile and TileJSON endpoints
+```https://cdn.digitransit.fi/map/v3/hsl-vector-map/:z/:x/:y.pbf?digitransit-subscription-key={YOUR_SUBSCRIPTION_KEY}```
+
+```https://cdn.digitransit.fi/map/v3/hsl-vector-map/index.json?digitransit-subscription-key={YOUR_SUBSCRIPTION_KEY}```
+
+Vector tiles are available up to zoom level 14. A TileJSON file is provided only for the vector tiles.
 
 You can also include ```digitransit-subscription-key``` header in your request instead of the url parameters.
 
@@ -46,10 +43,6 @@ You can also include ```digitransit-subscription-key``` header in your request i
 | `hsl-map-sv-256`                | 256px raster tiles with Swedish language                      |
 | `hsl-map-en`                    | 512px raster tiles with English language                      |
 | `hsl-map-en-256`                | 256px raster tiles with English language                      |
-| `hsl-map-fi-sv`                 | 512px bilingual raster tiles with Finnish / Swedish language  |
-| `hsl-map-fi-sv-256`             | 256px bilingual raster tiles with Finnish / Swedish language  |
-| `hsl-map-greyscale`             | 512px grayscale raster tiles with Finnish language            |
-| `hsl-map-greyscale-256`         | 256px grayscale raster tiles with Finnish language            |
 | `hsl-vector-map`                | Vector tiles                                                  |
 
 ## Examples
@@ -73,7 +66,3 @@ You can also include ```digitransit-subscription-key``` header in your request i
 ### English language tiles
 
 > https://cdn.digitransit.fi/map/v3/hsl-map-en/16/37313/18958.png
-
-### Bilingual Finnish / Swedish language tiles
-
-> https://cdn.digitransit.fi/map/v3/hsl-map-fi-sv/16/37313/18958.png

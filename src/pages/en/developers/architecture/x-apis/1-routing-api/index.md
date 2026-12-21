@@ -52,8 +52,8 @@ The GraphQL API can be accessed from `http://localhost:9080/otp/gtfs/v1` and a l
 
 ## API Documentation
 
-OpenTripPlanner has multiple APIs but currently we only expose the GTFS GraphQL API version 1. Even though the version is called 1, it's a newer version
-of the GraphQL API we had available in our `/routing/v1` API.
+OpenTripPlanner has multiple APIs but currently we only expose the GTFS GraphQL API version 1. Note that this is not the same as the retired Digitransit `/routing/v1` API:
+the GraphQL API is exposed through the `/routing/v2` endpoints.
 
 ### GTFS GraphQL API v1
 

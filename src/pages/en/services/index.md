@@ -32,7 +32,7 @@ mandatory for running the multimodal trip planning service.
 All Digitransit micro services are packaged as Docker containers, which are easy to run in your own server. To certain extent,
 it is possible to tune and modify the execution of the containers using environment variables.
 
-The easiest solution is to use the source data provided by Digitransit (OpenTripPlanner data container, Pelias data container, hsl-map-server).
+The easiest solution is to use the source data provided by Digitransit (OpenTripPlanner data container, Pelias data container, hsl-map-tileserver-gl).
 However, the service will then work only on areas covered by existing Digitransit data sources.
 
 To use your own data in a microservice, you need to copy the respective data loading process of Digitransit and modify it to suit your needs.
@@ -62,11 +62,15 @@ An example of hosting your private  trip planning service using Helsinki region 
 
 2. Start the multimodal routing engine:
 
+Download the graph for the HSL data (`graph-hsl-<commit hash>.zip`) from `https://api.digitransit.fi/routing-data/v3/hsl/?digitransit-subscription-key=<subscription key>`
+(see [API portal and registration](/en/developers/api-registration/) for getting an API key) and unzip it (the archive contains the directory `hsl/`). Then start the routing engine:
+
 ```bash
-docker run -d --rm  -p 9080:8080 -e ROUTER_NAME=hsl -e JAVA_OPTS=-Xmx3g -e ROUTER_DATA_CONTAINER_URL=https://api.digitransit.fi/routing-data/v2/hsl hsldevcom/opentripplanner:prod
+docker run -d --rm -p 9080:8080 -e JAVA_OPTS=-Xmx10g -v ./hsl/:/var/opentripplanner hsldevcom/opentripplanner:v2-prod --load --serve
 ```
 
-OpenTriPlanner services are now available in the address `localhost:9080`.
+OpenTripPlanner services are now available in the address `localhost:9080`. See the
+[Routing API page](/en/developers/architecture/x-apis/1-routing-api/) for more details (e.g. data and OTP version compatibility).
 
 3. Start the address information database:
 
@@ -80,13 +84,15 @@ docker run -d --rm --name pelias-data-container hsldevcom/pelias-data-container
 docker run -d --rm --name pelias-api -p 3100:8080 --link pelias-data-container:pelias-data-container hsldevcom/pelias-api
 ```
 
-Address search is now served at `localhost:3100`. To test, open a browser and browse to url `https://localhost:3100/v1/search?text=Helsinki`
+Address search is now served at `localhost:3100`. To test, open a browser and browse to url `http://localhost:3100/v1/search?text=Helsinki`
 
 5. Run the user interface service:
 
 ```bash
-docker run -d --rm  -p 8080:8080 -e OTP_URL=http://localhost:9080/otp/ -e CONFIG=hsl -e GEOCODING_BASE_URL=localhost:3100/v1 hsldevcom/digitransit-ui
+docker run -d --rm --add-host localhost:host-gateway -p 8080:8080 -e OTP_URL=http://localhost:9080/otp/ -e CONFIG=hsl -e GEOCODING_BASE_URL=http://localhost:3100/v1 -e MAP_URL=https://cdn.digitransit.fi -e API_SUBSCRIPTION_QUERY_PARAMETER_NAME=digitransit-subscription-key -e API_SUBSCRIPTION_TOKEN=<your subscription key> hsldevcom/digitransit-ui:v3-prod
 ```
+
+The `--add-host` option makes `localhost` inside the container point to your computer, so the user interface server can reach the services started above (the browser uses the same addresses). On Apple Silicon computers, add `--platform linux/amd64` to the commands, because the images are built for amd64 only.
 
 You can now browse to the address `localhost:8080` and use your private trip planning service, which uses background maps from Digitransit API.
 
@@ -110,7 +116,7 @@ Examples:
 - The routing engine OpenTripPlanner with the data of the entirety of Finland requires 12 GB of RAM and a powerful multi core CPU.
 - An address search which covers the entirety of Finland requires 3 GB of RAM for the API server (pelias-api) and 4 GB of RAM for the address database (pelias-data-container).
 A powerful CPU will speed up the service.
-- The background map server (hsl-map-server) needs 4 GB of RAM and a basic CPU.
+- The background map server (hsl-map-tileserver-gl) needs 4 GB of RAM and a basic CPU.
 - The UI-server requires 1 GB of RAM and a basic CPU.
 
 These resources can serve multiple simultaneous uses without delays. If the service load is high, it may be necessary to deploy a load balancing
@@ -136,7 +142,7 @@ in the configuration file.
 - [Routing data loading](https://github.com/HSLdevcom/OpenTripPlanner-data-container)
 - [Address search](https://github.com/HSLdevcom/pelias-api)
 - [Address data loading](https://github.com/HSLdevcom/pelias-data-container)
-- [Background maps](https://github.com/HSLdevcom/hsl-map-server)
+- [Background maps](https://github.com/HSLdevcom/hsl-map-tileserver-gl)
 - [Web UI](https://github.com/HSLdevcom/digitransit-ui)
 
 

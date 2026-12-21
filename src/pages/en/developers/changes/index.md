@@ -3,6 +3,14 @@ title: Changes
 order: -10
 ---
 
+## 18.12.2026
+
+- Updated the [map API](../apis/4-map-api/) and [map architecture](../architecture/x-apis/4-map-api/) documentation for the new map server (hsl-map-tileserver-gl). The removed map sources are listed on the [deprecations](../deprecations/) page.
+- Updated the [Digitransit-ui](../user-interfaces/1-digitransit-ui/) documentation for the new language handling (language prefix in the URL, no cookie) and the old Reittiopas URL redirects.
+- Rewrote the [Docker guide](../docker-guide/) for current Docker Desktop (removed Docker Toolbox and docker-machine instructions).
+- Updated the docker example for hosting your own service ([services](/en/services/)).
+- Updated the English [accessibility statement](/en/accessibility/).
+
 ## 16.4.2026
 
 - Documented [itinerary planning with via locations](../apis/1-routing-api/itinerary-planning/#plan-an-itinerary-with-via-locations).
@@ -19,11 +27,11 @@ order: -10
 
 ## 18.11.2024
 
-- Documented the new [canceled trips query](../apis/1-routing-api/canceled-trips/)).
+- Documented the new [canceled trips query](../apis/1-routing-api/canceled-trips/).
 
 ## 16.11.2024
 
-- Waltt-alt data has been merged into waltti
+- Waltti-alt data has been merged into waltti
 
 ## 1.4.2024
 
@@ -117,7 +125,7 @@ order: -10
 
 - Updated the [architecture](../architecture) diagram
 
-## 12.06.20195
+## 12.06.2019
 
 - [HFP 2.0](../apis/5-realtime-api/vehicle-positions/high-frequency-positioning/) is now available
   - HFP 1.0 is deprecated and vehicles will stop sending HFP 1.0 data in the future
@@ -128,8 +136,8 @@ order: -10
 
 ## 10.04.2019
 
- - Severe disruptions will have separate alerts which can be queried through [Disruption info](..apis/1-routing-api/disruption-info/) GraphQL API.
- - [Service alerts](../apis/5-realtime-api/service-alerts/) API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Disruption info](..apis/1-routing-api/disruption-info/) GraphQL API.
+ - Severe disruptions will have separate alerts which can be queried through [Disruption info](../apis/1-routing-api/disruption-info/) GraphQL API.
+ - [Service alerts](../apis/5-realtime-api/service-alerts/) API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Disruption info](../apis/1-routing-api/disruption-info/) GraphQL API.
    - This is part of an effort to reduce overlapping API functionalities and to concentrate APIs under the GraphQL APIs.
  - [Trip updates](../apis/5-realtime-api/trip-updates/) API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Stop times](../apis/1-routing-api/stops/) GraphQL API.
    - This is part of an effort to reduce overlapping API functionalities and to concentrate APIs under the GraphQL APIs.

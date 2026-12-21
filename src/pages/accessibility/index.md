@@ -24,7 +24,7 @@ Palvelun tuottama monitori on suunniteltu ensisijaisesti käytettäväksi näytt
 
 ### Saavutettavuuskantelun ja -selvityspyynnön tekeminen
 
-Jos et ole tyytyväinen saamaasi vastaukseen tai et saa vastausta lainkaan kahden viikon aikana, voit tehdä ilmoituksen Etelä-Suomen aluehallintovirastoon. Etelä-Suomen aluehallintovirasto valvoo saavutettavuusvaatimusten noudattamista Suomessa. [Etelä-Suomen aluehallintoviraston yhteystiedot](https://www.saavutettavuusvaatimukset.fi/kayttajan-oikeudet/).
+Jos et ole tyytyväinen saamaasi vastaukseen tai et saa vastausta lainkaan kahden viikon aikana, voit tehdä ilmoituksen Etelä-Suomen aluehallintovirastoon. Etelä-Suomen aluehallintovirasto valvoo saavutettavuusvaatimusten noudattamista Suomessa. [Etelä-Suomen aluehallintoviraston yhteystiedot](https://www.saavutettavuusvaatimukset.fi/).
 
 ### Palaute Digitransit-palveluiden saavutettavuudesta
 
