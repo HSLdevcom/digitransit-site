@@ -1,24 +1,34 @@
-﻿---
+---
 title: Roadmap
 panels: []
 ---
 
-# Digitransit Roadmap 2026 – Älykästä ja sujuvaa liikkumista
+# Digitransit Roadmap 2027 – Helpompaa ja älykkäämpää matkustamista
 
-**Vuonna 2026 Digitransit keskittyy edelleen sujuvampaan, saavutettavampaan ja älykkäämpään matkustamiseen. Parempi automaatio, reaaliaikainen matkatieto ja sujuvat matkaketjut tekevät liikenteestä entistä houkuttelevamman ja luotettavamman vaihtoehdon.**
+**Vuonna 2027 Digitransitin kehityksessä keskitytään entistä sujuvampaan matkansuunnitteluun, älykkäämpään reittihakuun ja parempaan matkustajainformaatioon. Tavoitteena on auttaa matkustajia löytämään itselleen sopivat reitit helpommin, varautumaan liikenteen poikkeustilanteisiin ja hyödyntämään erilaisia liikkumispalveluja osana matkaketjua.**
 
 
-## Taksipalvelut ja kutsuliikenne osaksi matkaketjuja
-Taksipalvelut ja bussien kutsuliikenne integroidaan reittioppaaseen, mikä tekee julkisesta liikenteestä joustavamman. Haja-asutusalueilla matkaketjuja voidaan täydentää taksiyhteyksillä, ja kutsuliikenteen parantaminen mahdollistaa entistä yksilöllisemmät ja tarpeisiin mukautuvat reitit.
+## Selkeämmät ja helpommin vertailtavat reittiehdotukset
+Kehitämme reittiehdotusten esitystapaa, jotta matkustaja löytäisi itselleen sopivan vaihtoehdon mahdollisimman helposti. Selvitämme esimerkiksi samankaltaisten reittien ryhmittelyä ja vaihtoehtojen selkeämpää esittämistä. Uudistuksen suunnittelussa hyödynnetään käyttäjätestausta.
 
-## Parannettu häiriöviestintä käyttäjille
-Häiriöviestintää parannetaan niin, että käyttäjät saavat vain heitä koskevat poikkeustiedot, mikä vähentää informaatiotulvaa ja tekee viestinnästä selkeämpää.
+## Älykkäämpi ja käyttäjäystävällisempi haku
+Kehitämme reittioppaan hakutoimintoja entistä intuitiivisemmiksi. Tavoitteena on, että usein käytetyt kohteet löytyvät helpommin ja reittiopas pystyy tulevaisuudessa tulkitsemaan myös vapaamuotoisia hakutoiveita. Matkustaja voisi esimerkiksi etsiä sopivaa määränpäätä ilman tarkkaa osoitetta.
 
-## Reaaliajassa tehtävät reittimuutokset
-Mahdollistetaan reittimuutosten ja osaväliperuutusten tuominen asiakkaan näkyville reittioppaaseen reaaliaikadatan avulla
+## Parempaa tietoa liikenteen häiriöistä
+Parannamme poikkeustilanteiden esittämistä reittioppaassa. Tavoitteena on tuoda kartalle alueellisia häiriötietoja ja auttaa matkustajaa tunnistamaan, vaikuttaako häiriö hänen suunnittelemaansa matkaan. Näin poikkeustilanteisiin varautuminen ja vaihtoehtoisten yhteyksien löytäminen helpottuvat.
 
-## Asiakkaan liikkumisprofiili / Henkilökohtaiset reittiehdotukset
-Henkilökohtaiset reittiehdotukset tekevät matkustamisesta nopeampaa ja sujuvampaa. Palvelu oppii käyttäjän suosimat reitit ja kulkumuodot ja osaa tarjota niitä automaattisesti. Tämä vähentää turhaa sovelluksen selaamista ja nopeuttaa matkasuunnittelua.
+## Kuormitustiedot paremmin matkustajan käyttöön
+Laajennamme joukkoliikennevälineiden kuormitustietojen esittämistä reittioppaassa. Tavoitteena on, että matkustaja voisi vertailla eri lähtöjen ruuhkaisuutta jo matkaa suunnitellessaan. Tietojen saatavuus riippuu liikennöitsijöiden tarjoamasta datasta.
 
-## Päivitämme vanhaa
-Lisäksi teemme useita pienempiä uudistuksia, kuten uudistamme reittioppaan linjasivun nykyaikaisempaan ja vikasietoisempaan tilaan, viilaamme Lähelläsi-näkymää sekä jatkamme Netex-datatyypin hyödyntämistä reittioppaissamme. Tuomme myös pysäkkien erikoistilat sekä fyysisen saavutettavuuden paremmin näkyväksi. 
+## Sujuvammat matkaketjut ja liikkumispalvelut
+Kehitämme reittiopasta tukemaan entistä monipuolisempia matkaketjuja. Tavoitteena on tuoda joukkoliikenteen rinnalle selkeämmin tietoa esimerkiksi yhteiskäyttöpyöristä, sähköpotkulaudoista, yhteiskäyttöautoista ja kutsuliikenteestä. Näin matkustaja voisi tarkastella eri liikkumisvaihtoehtoja samassa palvelussa.
+
+## Yhteentoimivampaa liikennetietoa
+Jatkamme NeTEx- ja SIRI-tietostandardien käyttöönottoa nykyisten GTFS-standardien rinnalla. Tavoitteena on parantaa eri lähteistä tulevan liikennetiedon yhteentoimivuutta ja mahdollistaa entistä kattavampien matkatietojen hyödyntäminen reittioppaissa.
+
+## Jatkamme myös aiemmin aloitettua kehitystä
+Vuonna 2027 viimeistelemme ja jatkokehitämme myös aiemmin aloitettuja kokonaisuuksia. Näihin kuuluvat esimerkiksi reaaliaikaisten reittimuutosten esittäminen, esteettömyystietojen laajempi hyödyntäminen sekä henkilökohtaisemmat reittiehdotukset.
+
+Lisäksi kehitämme jatkuvasti reittioppaan teknistä alustaa, suorituskykyä, tietoturvaa ja toimintavarmuutta.
+
+Digitransitin tiekartta kuvaa kehityksen painopisteitä. Toteutusten sisältö ja aikataulut voivat tarkentua vuoden aikana.
