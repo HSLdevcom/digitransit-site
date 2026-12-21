@@ -5,6 +5,7 @@ order: -10
 
 ## 21.12.2026
 
+- Updated the [Real-time API](../apis/5-realtime-api/) pages to remove references to the removed GTFS-RT APIs and the raildigitraffic2gtfsrt wrapper.
 - Updated the [APIs](../apis/) page to reflect the rate and quota limits that have been in force since 31.1.2024.
 
 ## 18.12.2026

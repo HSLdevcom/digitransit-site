@@ -2,15 +2,9 @@
 title: Realtime APIs
 ---
 
-<div class="alert alert-warning">
-GTFS-RT APIs (service alerts and trip updates) hosted at api.digitransit.fi have been deprecated. For HSL region, realtime data in GTFS-RT format is available from <a href="https://hsldevcom.github.io/gtfs_rt/">HSL GTFS-RT API</a>. <a href="https://opendata.waltti.fi/">Waltti open data</a> provides GTFS-RT for many cities around Finland. Realtime data is also available from the routing API.
-</div>
+Digitransit itself hosts an MQTT broker for fetching vehicle positions. Other types of real-time data are hosted by Digitransit stakeholders or their partners. The [getting started guide](./1-getting-started/) has more information on the available formats and APIs.
 
-Realtime APIs provide disruption information and predictions for stop arrival and departure times in GTFS RT format and vehicle positions in a custom JSON format. When using realtime APIs, keep in mind that the availability and quality of the data varies in each city.  
-
-At first you should read the real-time API [getting started guide](./1-getting-started/) to better understand limitations and possibilities.
-
-**Note:** service alerts and trip updates are incorporated to the [routing API](../1-routing-api/). If you are using routing API, there is no need to use GTFS-RT APIs for service alerts and trip updates.
+**Note:** service alerts, trip updates and occupancy information from vehicle positions are incorporated to the [routing API](../1-routing-api/). The routing API should provide enough prediction and alert data for most use cases.
 
 ## APIs
 

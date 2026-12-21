@@ -23,25 +23,19 @@ Sometimes public transport does not work according to timetables. Vehicles may a
 - [Trip updates](https://developers.google.com/transit/gtfs-realtime/guides/trip-updates)
 - [Vehicle positions](https://developers.google.com/transit/gtfs-realtime/guides/vehicle-positions)
 
-Our goal is to provide GTFS-RT feeds for you.
-
 ## Real-time predictions are available in the Routing API
 Real-time data is read into the Routing API. This means that the Routing API returns results that contain predictions. You can read more about that at the [Routing API](../../1-routing-api/) pages.
 
-## Situation of the API
+## Data sources
 
-### Situation at HSL
+### HSL
 HSL realtime data is handled by [Transitdata system](https://github.com/HSLdevcom/transitdata) that combines data from multiple sources and produces GTFS RT feeds for service alerts, trip updates and vehicle positions. When using the realtime data, keep in mind that:
 * Not all vehicles produce realtime data (notably [U-line buses](https://www.hsl.fi/en/timetables-and-routes/u-line-services) currently don't produce realtime data)
 * Quality of the data depends on vehicle type
 * There might be errors in the data
 
-If you are interested in implementing realtime features, you might want to look at [Digitransit-ui](../../../user-interfaces/1-digitransit-ui/) and its [source code](https://github.com/HSLdevcom/digitransit-ui). That way you can get an idea how realtime is used there.
+### Fintraffic
+[Mobility database](https://mobility.mobility-database.fintraffic.fi/en) has both static and real-time data for all regions in Finland.
 
-### Situation at Fintraffic
-Currently, Fintraffic provides real-time information for trains at https://rata.digitraffic.fi/api/v1/doc/index.html. We have a simple wrapper (raildigiraffic2gtfsrt) that transforms that data to GTFS-RT trip updates.
-
-Fintraffic is investigating the possibility to build a national real-time service which would collect real-time data from all around Finland.
-
-### Situation in other cities
-We don't have much control over the other cities and the data they provide, but we have integrated data from Oulu for example, just to see how it behaves.
+### Waltti
+[Waltti open data](https://opendata.waltti.fi/) provides GTFS-RT feeds for many cities around Finland, and the availability and quality of the data varies by city.
