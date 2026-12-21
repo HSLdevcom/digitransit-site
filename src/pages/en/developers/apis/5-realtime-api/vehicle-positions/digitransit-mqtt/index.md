@@ -43,7 +43,7 @@ The URL of the MQTT broker is mqtt.digitransit.fi. It has support for the protoc
 
 ## Message Structure
 
-The messages are protobuf encoded GTFS realtime messages each containing information about one vehicle. There might be small differences in what data is included in a message depending on the feed ID as the data comes from different systems. [Here are some examples on how to decode the GTFS realtime data in code.](https://developers.google.com/transit/gtfs-realtime/examples/code-samples)
+The messages are protobuf encoded GTFS realtime messages each containing information about one vehicle. There might be small differences in what data is included in a message depending on the feed ID as the data comes from different systems. [Here are some examples on how to decode the GTFS realtime data in code.](https://gtfs.org/documentation/realtime/language-bindings/overview/)
 
 ## Available cities and regions
 

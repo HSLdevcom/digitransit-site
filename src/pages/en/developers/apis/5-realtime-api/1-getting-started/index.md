@@ -17,11 +17,11 @@ Sometimes public transport does not work according to timetables. Vehicles may a
 
 ### GTFS-Realtime
 
-[GTFS-Realtime](https://developers.google.com/transit/gtfs-realtime/) (or GTFS-RT) provides three kinds of feeds:
+[GTFS-Realtime](https://gtfs.org/documentation/realtime/reference/) (or GTFS-RT) provides three kinds of feeds:
 
-- [Service alerts](https://developers.google.com/transit/gtfs-realtime/guides/service-alerts)
-- [Trip updates](https://developers.google.com/transit/gtfs-realtime/guides/trip-updates)
-- [Vehicle positions](https://developers.google.com/transit/gtfs-realtime/guides/vehicle-positions)
+- [Service alerts](https://gtfs.org/documentation/realtime/feed-entities/service-alerts/)
+- [Trip updates](https://gtfs.org/documentation/realtime/feed-entities/trip-updates/)
+- [Vehicle positions](https://gtfs.org/documentation/realtime/feed-entities/vehicle-positions/)
 
 ## Real-time predictions are available in the Routing API
 Real-time data is read into the Routing API. This means that the Routing API returns results that contain predictions. You can read more about that at the [Routing API](../../1-routing-api/) pages.

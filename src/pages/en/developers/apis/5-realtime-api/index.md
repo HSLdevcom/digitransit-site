@@ -10,4 +10,4 @@ Digitransit itself hosts an MQTT broker for fetching vehicle positions. Other ty
 
 | API                                                | Description            |
 |----------------------------------------------------|------------------------|
-| [Vehicle positions](./vehicle-positions/)          | Provides positions (and events) from vehicles in [GTFS-RT](https://developers.google.com/transit/gtfs-realtime/) format and in a custom format. 
+| [Vehicle positions](./vehicle-positions/)          | Provides positions (and events) from vehicles in [GTFS-RT](https://gtfs.org/documentation/realtime/feed-entities/vehicle-positions/) format and in a custom High-frequency positioning format. 
