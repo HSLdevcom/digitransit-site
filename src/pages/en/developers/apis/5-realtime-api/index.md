@@ -10,6 +10,4 @@ Digitransit itself hosts an MQTT broker for fetching vehicle positions. Other ty
 
 | API                                                | Description            |
 |----------------------------------------------------|------------------------|
-| [Service alerts](./service-alerts/)                | Provides disruption information from HSL area in [GTFS-RT](https://developers.google.com/transit/gtfs-realtime/) format
-| [Trip updates](./trip-updates/)                    | Provides predictions in [GTFS-RT](https://developers.google.com/transit/gtfs-realtime/) format to arrival and departures times for stops along the route of a trip.
 | [Vehicle positions](./vehicle-positions/)          | Provides positions (and events) from vehicles in [GTFS-RT](https://developers.google.com/transit/gtfs-realtime/) format and in a custom format. 

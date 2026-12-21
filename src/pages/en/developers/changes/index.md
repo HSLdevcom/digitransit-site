@@ -7,6 +7,7 @@ order: -10
 
 - Updated the [Real-time API](../apis/5-realtime-api/) pages to remove references to the removed GTFS-RT APIs and the raildigitraffic2gtfsrt wrapper.
 - Updated the [APIs](../apis/) page to reflect the rate and quota limits that have been in force since 31.1.2024.
+- Removed the Real-time API service alerts and trip updates pages. Use the [disruption info](../apis/1-routing-api/disruption-info/) and [stop times](../apis/1-routing-api/stops/) GraphQL APIs instead.
 
 ## 18.12.2026
 
@@ -142,7 +143,7 @@ order: -10
 ## 10.04.2019
 
  - Severe disruptions will have separate alerts which can be queried through [Disruption info](../apis/1-routing-api/disruption-info/) GraphQL API.
- - [Service alerts](../apis/5-realtime-api/service-alerts/) API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Disruption info](../apis/1-routing-api/disruption-info/) GraphQL API.
+ - Service alerts API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Disruption info](../apis/1-routing-api/disruption-info/) GraphQL API.
    - This is part of an effort to reduce overlapping API functionalities and to concentrate APIs under the GraphQL APIs.
- - [Trip updates](../apis/5-realtime-api/trip-updates/) API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Stop times](../apis/1-routing-api/stops/) GraphQL API.
+ - Trip updates API in [Real-time APIs](../apis/5-realtime-api/) will be deprecated in the future in favor of [Stop times](../apis/1-routing-api/stops/) GraphQL API.
    - This is part of an effort to reduce overlapping API functionalities and to concentrate APIs under the GraphQL APIs.
