@@ -3,6 +3,10 @@ title: Changes
 order: -10
 ---
 
+## 21.12.2026
+
+- Updated the [APIs](../apis/) page to reflect the rate and quota limits that have been in force since 31.1.2024.
+
 ## 18.12.2026
 
 - Updated the [map API](../apis/4-map-api/) and [map architecture](../architecture/x-apis/4-map-api/) documentation for the new map server (hsl-map-tileserver-gl). The removed map sources are listed on the [deprecations](../deprecations/) page.
